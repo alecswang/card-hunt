@@ -22,6 +22,10 @@ The rules live in `hands.js` and have tests:
 node test.js
 ```
 
+## Visits
+
+The page counts visits with GoatCounter. It sets no cookies and collects no personal data.
+
 ## Credits
 
 The fonts are Orbitron and Montserrat, both under the SIL Open Font License. The licence texts are in `fonts/`.

@@ -1,8 +1,8 @@
-# Fivepath
+# Card Hunt
 
 A 5 by 5 grid of cards and 90 seconds on the clock. Swipe across touching cards to make poker hands.
 
-**Play it:** https://alecswang.github.io/fivepath/
+**Play it:** https://alecswang.github.io/card-hunt/
 
 ## How to play
 

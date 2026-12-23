@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#0a0a0b">
-<title>Fivepath</title>
+<title>Card Hunt</title>
 <meta name="description" content="Swipe across touching cards to make poker hands. 90 seconds on the clock.">
-<meta property="og:title" content="Fivepath">
+<meta property="og:title" content="Card Hunt">
 <meta property="og:description" content="Swipe across touching cards to make poker hands. 90 seconds on the clock.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -48,28 +48,34 @@
 
   <section id="start" class="sheet">
     <div class="panel">
-      <h1>Fivepath</h1>
+      <div class="head">
+        <h1>Card Hunt</h1>
+        <span class="chip" id="bestChip" hidden>Best <b id="bestStart">0</b></span>
+      </div>
       <p class="tag">Make poker hands. Beat the clock.</p>
       <ol class="rules">
         <li>Swipe across touching cards.</li>
         <li>Green means it's a hand. Let go to score.</li>
         <li>Score again fast for a speed bonus.</li>
       </ol>
-      <details class="more">
-        <summary>Hand values</summary>
-        <table class="pay" id="pay"></table>
-        <p class="fine">Cards marked 2X, 4X or 8X multiply the hand. A swipe with no spare cards pays 50% extra. A straight or better adds time.</p>
-      </details>
       <button id="play" class="primary" type="button">Deal</button>
-      <p class="best">Best <span id="bestStart">0</span></p>
+      <button id="showValues" class="link" type="button">Hand values</button>
+    </div>
+    <div class="panel" id="values" hidden>
+      <h2>Hand values</h2>
+      <table class="pay" id="pay"></table>
+      <p class="fine">Cards marked 2X, 4X or 8X multiply the hand. A swipe with no spare cards pays 50% extra. A straight or better adds time.</p>
+      <button id="hideValues" type="button">Back</button>
     </div>
   </section>
 
   <section id="over" class="sheet" hidden>
     <div class="panel">
-      <h2 id="overTitle">Time's up</h2>
+      <div class="head">
+        <h2 id="overTitle">Time's up</h2>
+        <span class="chip">Best <b id="bestOver">0</b></span>
+      </div>
       <p class="final"><span id="finalScore">0</span></p>
-      <p class="best">Best <span id="bestOver">0</span></p>
       <table class="pay" id="tally"></table>
       <button id="again" class="primary" type="button">Deal again</button>
     </div>

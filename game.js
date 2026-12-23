@@ -1,10 +1,10 @@
-// Fivepath UI: board, swipe input, clock, scoring, sound, motion.
+// Card Hunt UI: board, swipe input, clock, scoring, sound, motion.
 (() => {
   'use strict';
   const {
     HANDS, ORDER, CLEAN_BONUS, SPEED_MS, speedMultiplier, rollBoost,
     buildDeck, shuffle, evaluate, isAdjacent, hasAnyHand,
-  } = window.Fivepath;
+  } = window.CardHunt;
 
   const COLS = 5;
   const CELLS = COLS * COLS;
@@ -14,7 +14,8 @@
   const MAX_PATH = 5;
   const ROUND_MS = 90_000;
   const FRESH_DEAL_COST_MS = 3_000;
-  const BEST_KEY = 'fivepath.best';
+  const BEST_KEY = 'cardhunt.best';
+  const OLD_BEST_KEY = 'fivepath.best'; // the game's first name
   const POP_STAGGER_MS = 60; // gap between cards popping off after a score
   // How far a card stands off the felt, in cqw: its resting thickness, and the
   // extra height per unit of its lift spring (1 is a selected card).
@@ -96,7 +97,7 @@
     mult: $('mult'), speedfill: $('speedfill'), callout: $('callout'),
     start: $('start'), over: $('over'), pay: $('pay'), tally: $('tally'),
     finalScore: $('finalScore'), overTitle: $('overTitle'),
-    bestStart: $('bestStart'), bestOver: $('bestOver'),
+    bestStart: $('bestStart'), bestOver: $('bestOver'), bestChip: $('bestChip'), values: $('values'),
     play: $('play'), again: $('again'), reshuffle: $('reshuffle'), mute: $('mute'),
   };
 
@@ -116,7 +117,7 @@
   let liveKey = null; // hand the current swipe makes, to catch the moment it changes
   let tally = {};
   let cleanCount = 0;
-  let best = Number(localStorage.getItem(BEST_KEY)) || 0;
+  let best = Number(localStorage.getItem(BEST_KEY) ?? localStorage.getItem(OLD_BEST_KEY)) || 0;
 
   // ---- springs: everything that moves is a spring, so it overshoots and settles ----
   const S = (x, k, c) => ({ x, v: 0, t: x, k, c });
@@ -865,6 +866,13 @@
   for (const button of document.querySelectorAll('button')) {
     button.addEventListener('pointerdown', () => { initAudio(); sfx.click(); buzz(6); });
   }
+  // Hand values open as their own card over the start card, so nothing underneath moves.
+  const showValues = (open) => {
+    el.values.hidden = !open;
+    el.start.classList.toggle('values-open', open);
+  };
+  $('showValues').addEventListener('click', () => showValues(true));
+  $('hideValues').addEventListener('click', () => showValues(false));
   el.play.addEventListener('click', startRound);
   el.again.addEventListener('click', startRound);
 
@@ -881,6 +889,7 @@
     ])
   );
   el.bestStart.textContent = best.toLocaleString();
+  el.bestChip.hidden = best === 0; // nothing to show on a first visit
   board = shuffle(buildDeck()).slice(0, CELLS);
   boost = board.map(() => 1);
   for (let i = 0; i < CELLS; i++) renderCell(i);

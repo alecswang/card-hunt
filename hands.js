@@ -1,4 +1,4 @@
-// Fivepath rules: pure logic, no DOM. Loaded by index.html and by test.js.
+// Card Hunt rules: pure logic, no DOM. Loaded by index.html and by test.js.
 (function (root) {
   'use strict';
 
@@ -147,5 +147,5 @@
     HANDS, ORDER, CLEAN_BONUS, SPEED_MAX, SPEED_MS, BOOSTS, speedMultiplier, rollBoost, buildDeck, shuffle, evaluate, isAdjacent, hasAnyHand,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.Fivepath = api;
+  else root.CardHunt = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

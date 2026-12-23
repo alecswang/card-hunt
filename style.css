@@ -470,12 +470,16 @@ button.primary:active { transform: translateY(6px); box-shadow: 0 1px 0 var(--go
   position: absolute;
   inset: 0;
   z-index: 5;
-  display: flex;
-  align-items: center;
+  display: grid;
+  place-items: center;
   padding: 12px;
   background: rgba(8, 9, 10, 0.88);
 }
 .sheet[hidden] { display: none; }
+/* Cards in a sheet share one spot. Hand values cover the start card without moving it. */
+.sheet > .panel { grid-area: 1 / 1; }
+.panel[hidden] { display: none; }
+.values-open > .panel:first-child { visibility: hidden; }
 .panel {
   width: 100%;
   max-height: 100%;
@@ -509,15 +513,40 @@ h1, h2 { margin: 0; font-family: var(--display); font-size: 32px; font-weight: 9
   background: var(--good);
   box-shadow: 0 3px 0 var(--good-lo);
 }
-.more { margin: 0 0 18px; border-top: 1px solid var(--panel-2); border-bottom: 1px solid var(--panel-2); }
-.more summary { padding: 11px 0; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; }
-.more .pay { margin-bottom: 10px; }
-.fine { margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.fine { margin: 0 0 16px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* Best score, as a small gold tag beside the title. */
+.chip {
+  flex: none;
+  padding: 6px 11px 5px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(255, 210, 63, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 210, 63, 0.35);
+}
+.chip[hidden] { display: none; }
+.chip b { margin-left: 4px; font-family: var(--display); font-size: 12px; letter-spacing: 0; }
+button.link {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  background: none;
+  box-shadow: none;
+}
+button.link:active { transform: scale(0.96); box-shadow: none; color: var(--text); }
+#values button { width: 100%; }
+#values h2 { margin-bottom: 14px; }
 .pay { width: 100%; margin-bottom: 18px; border-collapse: collapse; font-size: 14px; }
 .pay td { padding: 4px 0; border-top: 1px solid var(--panel-2); }
 .pay td:nth-child(n + 2) { text-align: right; font-variant-numeric: tabular-nums; }
 .pay td:last-child { font-weight: 800; color: var(--gold); }
 .pay td.dim { font-weight: 400; color: var(--muted); }
-.final { margin: 8px 0 0; font-family: var(--display); font-size: 44px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.05; color: var(--gold); text-shadow: 0 5px 0 var(--gold-lo); }
-.best { margin: 12px 0 14px; color: var(--muted); font-size: 14px; text-align: center; }
-#over .best { text-align: left; margin-top: 8px; }
+.final { margin: 12px 0 16px; font-family: var(--display); font-size: 44px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.05; color: var(--gold); text-shadow: 0 5px 0 var(--gold-lo); }
